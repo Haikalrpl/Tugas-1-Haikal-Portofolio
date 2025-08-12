@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Curriculum Vitae</title>
+    <style>
+        /* ====== VARIABLES & RESET ====== */
+        :root {
+            --primary-color: #be2263;
+            --secondary-color: #a29bfe;
+            --dark-color: #2d3436;
+            --light-color: #f5f6fa;
+            --accent-color: #fd79a8;
+            --text-color: #333;
+            --text-light: #636e72;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            overflow-x: hidden;
+        }
+
+        /* ====== TYPOGRAPHY ====== */
+        h1, h2, h3, h4, h5 {
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: white;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin: 2rem 0 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: var(--dark-color);
+        }
+
+        p {
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        /* ====== LAYOUT & COMPONENTS ====== */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        nav {
+            margin-top: 1.5rem;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto 3rem;
+            padding: 0 1.5rem;
+        }
+
+        .profile-section {
+            text-align: center;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--secondary-color);
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-title {
+            font-size: 1.2rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .card {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+        }
+
+        /* ====== SKILLS SECTION ====== */
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .skill-bar {
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            border-radius: 4px;
+        }
+
+        /* ====== EDUCATION SECTION ====== */
+        .education-item {
+            display: flex;
+            margin-bottom: 1.5rem;
+        }
+
+        .education-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--secondary-color);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+
+        .education-content h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .education-content p {
+            font-size: 0.9rem;
+        }
+
+        /* ====== PORTFOLIO SECTION ====== */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .portfolio-item {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .portfolio-info {
+            padding: 1rem;
+        }
+
+        .portfolio-info h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+        }
+
+        .portfolio-link {
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 0.5rem;
+            transition: var(--transition);
+        }
+
+        .portfolio-link:hover {
+            color: var(--accent-color);
+        }
+
+        /* ====== CONTACT SECTION ====== */
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            background-color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .contact-item h3 {
+            margin-bottom: 0.5rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: var(--light-color);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-color);
+            color: white;
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        /* ====== RESPONSIVE DESIGN ====== */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            nav ul li {
+                text-align: center;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Curriculum Vitae</h1>
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+    <section id="about" class="profile-section">
+        <img src="jalong.jpg" alt="Foto Profil" class="profile-img">
+        <h2>SE.TE.Haikal</h2>
+        <h3 class="profile-title">Master Of Mixing</h3>
+        <p>
+            Saya adalah seorang Sound Engineer sekaligus seorang dosen 
+            yang mengajar di University Oxford Studi Sound Engineer
+            bidang "master of mixing, technical maintenance"
+        </p>
+    </section>
+
+    <section class="card">
+        <h3>Skill</h3>
+        <div class="skill-item">
+            <div class="skill-name">
+                <span>Sound Engineer</span>
+                <span>90%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 90%;"></div>
+            </div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-name">
+                <span>Fotography</span>
+                <span>20%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 20%;"></div>
+            </div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-name">
+                <span>Electronics</span>
+                <span>80%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 80%;"></div>
+            </div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-name">
+                <span>Master of Mixing</span>
+                <span>90%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 90%;"></div>
+            </div>
+        </div>
+        <div class="skill-item">
+            <div class="skill-name">
+                <span>Sound Designer</span>
+                <span>90%</span>
+            </div>
+            <div class="skill-bar">
+                <div class="skill-progress" style="width: 90%;"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="card">
+        <h3>Education</h3>
+        <div class="education-item">
+            <div class="education-icon">🎓</div>
+            <div class="education-content">
+                <h4>University Of Spain</h4>
+                <p>Bsc.Sound | Jan 2009 - Dec 2014</p>
+            </div>
+        </div>
+        <div class="education-item">
+            <div class="education-icon">🎓</div>
+            <div class="education-content">
+                <h4>University Of Belgium</h4>
+                <p>Master Sound Enginer | Jan 2015 - Dec 2019</p>
+            </div>
+        </div>
+        <div class="education-item">
+            <div class="education-icon">🎓</div>
+            <div class="education-content">
+                <h4>University Of Indonesia</h4>
+                <p>Doctor Sound | Jan 2019 - Dec 2023</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="portfolio" class="card">
+        <h2>Portfolio</h2>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <img src="king.jpg" alt="Project 1" class="portfolio-img">
+                <div class="portfolio-info">
+                    <h3>Project 1</h3>
+                    <a href="#" class="portfolio-link">View Details</a>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="gara.jpg" alt="Project 2" class="portfolio-img">
+                <div class="portfolio-info">
+                    <h3>Project 2</h3>
+                    <a href="#" class="portfolio-link">View Details</a>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <img src="kalll.jpg" alt="Project 3" class="portfolio-img">
+                <div class="portfolio-info">
+                    <h3>Project 3</h3>
+                    <a href="#" class="portfolio-link">View Details</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="card">
+        <h2>Contact Information</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>Social Media</h3>
+                <p><b>Facebook:</b> @KAL_Jicla</p>
+                <p><b>Instagram:</b> @KAL_JIcla</p>
+                <p><b>Twitter:</b> @ALL_ss</p>
+                <p><b>LinkedIn:</b> @Adkyyt</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">FB</a>
+                    <a href="#" aria-label="Instagram">IG</a>
+                    <a href="#" aria-label="Twitter">TW</a>
+                    <a href="#" aria-label="LinkedIn">LN</a>
+                </div>
+            </div>
+            <div class="contact-item">
+                <h3>Addresses</h3>
+                <p><b>Home Address:</b><br>
+                334 Anywhere St., Ayt City, State, Country 78787666</p>
+                <p><b>Office Address:</b><br>
+                334 Anywhere St., Ayt City, State, Country 78787666</p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<footer>
+    <p>Copyright © 2024 SE.TE.Haikal - Master Of Mixing</p>
+</footer>
+
+</body>
+</html>
